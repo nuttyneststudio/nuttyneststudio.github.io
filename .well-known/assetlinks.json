@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.DefaultCompany.NuttyNestNew",
+    "sha256_cert_fingerprints": ["8D:62:5D:CA:D5:64:5E:DD:79:F2:00:29:83:65:11:C6:F1:D1:42:C4:66:BD:65:4C:C5:62:D2:7F:BF:79:D4:0B"]
+  }
+}]
