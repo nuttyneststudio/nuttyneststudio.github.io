@@ -22,5 +22,17 @@
         "8D:62:5D:CA:D5:64:5E:DD:79:F2:00:29:83:65:11:C6:F1:D1:42:C4:66:BD:65:4C:C5:62:D2:7F:BF:79:D4:0B"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nuttyneststudio.nuttynest",
+      "sha256_cert_fingerprints": [
+        "CB:DF:CB:E4:47:69:76:98:F9:68:9C:71:C5:3D:FF:3D:18:C7:12:C0:42:2F:82:59:F4:C4:BF:36:D8:8F:8F:78"
+      ]
+    }
   }
 ]
