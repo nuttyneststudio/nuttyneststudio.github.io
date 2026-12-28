@@ -2,13 +2,27 @@
 <meta name="referrer" content="no-referrer"><title>Nutty Nest • Meghívó</title>
 <style>body{margin:0;background:radial-gradient(ellipse at 30% 0%,#376241,#102c27);color:#fff3ca;display:grid;place-items:center;min-height:100svh;font:18px/1.5 system-ui;text-align:center}main{padding:2rem;max-width:22rem}h1{font:900 3rem Georgia;color:#ffd378;margin:0}a{display:block;color:#422002;font-weight:bold;background:#ffd378;border-radius:4rem;padding:1rem;text-decoration:none}small{display:block;margin-top:1.6rem}b{letter-spacing:.15em} [hidden]{display:none}</style>
 <main><h1>Nutty Nest</h1><p id="mode">A meghívó hiányos. Kérj új linket!</p>
-<section hidden id="join"><a id="openApp">Csatlakozás a játékhoz</a><small>Ha az üzenetküldő nem nyitja meg a játékot, válaszd a Megnyitás böngészőben lehetőséget. A játékban kézzel is beírhatod ezt a kódot.</small><p><b id="code"></b></p></section></main>
+<section hidden id="join"><a id="openApp">Csatlakozás a játékhoz</a><small>Ha a böngésző rákérdez, válaszd a Megnyitást. Windows alatt először futtasd egyszer a NuttyMeghivo.exe fájlt a játék mappájából. Ha a gomb nem működik, másold a hivatkozást a térképre a Ctrl+V billentyűkkel, vagy írd be a kódot.</small><p><b id="code"></b></p></section></main>
 <script>
-const token=location.hash.slice(1);
+const token=location.hash.slice(1).split('&')[0];
 if(/^[01]-[a-zA-Z0-9]{4,12}$/.test(token)){
- document.getElementById('mode').textContent=token[0]==='0'?'Erdei mód':'Villámpárbaj';
+ document.getElementById('mode').textContent=token[0]==='0'?'Közös játék':'Villámpárbaj';
  document.getElementById('code').textContent=token.slice(2);
  document.getElementById('openApp').href='nuttynest://play/'+token;
  document.getElementById('join').hidden=false;
+ if(/Windows/i.test(navigator.userAgent) && window.top===window.self){
+   const openLink=document.getElementById('openApp');
+   let clicked=false;
+   openLink.addEventListener('click',()=>{clicked=true;});
+   function launch(){
+     if(document.visibilityState!=='visible'||clicked)return;
+     document.removeEventListener('visibilitychange',launch);
+     clicked=true;
+     try {window.location.assign(openLink.href);} catch(e) { /* A gomb továbbra is használható. */ }
+   }
+   document.addEventListener('visibilitychange',launch);
+   setTimeout(launch,220);
+ }
+
 }
 </script></html>

@@ -14,7 +14,7 @@
 <aside id="stats">5 hullám • 34 kártya • 1 győztes</aside>
 <div id="home"><small>A játékban válaszd az Új kihívás lehetőséget. A végén az Eredmény küldése gombbal hívhatod meg a többieket.</small></div>
 <div id="invite" hidden><a id="open">Elfogadom a kihívást!</a><button id="copy">Kihíváskód másolása</button>
-<input hidden id="manual" readonly aria-label="Kihíváskód"><small id="status" role="status">A megnyitáshoz a frissített androidos Nutty Nest szükséges. Régebbi verzióban másold ki a kódot, majd válaszd a Kihívás menüben a Kód beillesztése gombot.</small></div>
+<input hidden id="manual" readonly aria-label="Kihíváskód"><small id="status" role="status">Androidon vagy Windowson nyisd meg a játékot. Windows alatt először futtasd egyszer a NuttyMeghivo.exe fájlt a játék mappájából. A kimásolt kódot a Kihívás menüben is beillesztheted.</small></div>
 <footer>NUTTY NEST STUDIO</footer></article></main>
 <script>
 const el=id=>document.getElementById(id);
@@ -30,10 +30,31 @@ if(code!==null){
  el('home').hidden=true;
  if(valid(code)){
  el('invite').hidden=false;
- el('open').href='nuttynest://challenge/'+code;
+ const suffix=/^#n(?:[\da-fA-F]{2}){1,36}$/.test(location.hash)?location.hash:'';
+ const fullCode=code+suffix;
+ if(code.split('-')[2]==='CAFE0103'){
+  el('heading').textContent='Éléskamra • Kihívás';
+  el('info').textContent='Találd meg ugyanazokat a párokat! A rövidebb összidő nyer.';
+  el('stats').textContent='5 hullám • 34 termés • hibánként +5 mp';
+ }
+ el('open').href='nuttynest://challenge/'+fullCode;
+ if(/Windows/i.test(navigator.userAgent) && window.top===window.self){
+   const openLink=el('open');
+   let clicked=false;
+   openLink.addEventListener('click',()=>{clicked=true;});
+   function launch(){
+     if(document.visibilityState!=='visible'||clicked)return;
+     document.removeEventListener('visibilitychange',launch);
+     clicked=true;
+     try {window.location.assign(openLink.href);} catch(e) { /* A gomb továbbra is használható. */ }
+   }
+   document.addEventListener('visibilitychange',launch);
+   setTimeout(launch,220);
+ }
+
  el('copy').onclick=async()=>{
- try{await navigator.clipboard.writeText(code);el('status').textContent='Kód kimásolva. A játékban válaszd a Kihívás → Kód beillesztése gombot.'}
- catch{let input=el('manual');input.value=code;input.hidden=false;input.select();el('status').textContent='Másold ki a kijelölt kódot.'}
+ try{await navigator.clipboard.writeText(fullCode);el('status').textContent='Kód kimásolva. A játékban válaszd a Kihívás → Kód beillesztése gombot.'}
+ catch{let input=el('manual');input.value=fullCode;input.hidden=false;input.select();el('status').textContent='Másold ki a kijelölt kódot.'}
  };
  }else{el('stats').hidden=true;el('heading').textContent='Hiányos vagy hibás meghívó';el('info').textContent='Kérd meg a küldőt, hogy ossza meg újra a teljes hivatkozást.'}
 }
